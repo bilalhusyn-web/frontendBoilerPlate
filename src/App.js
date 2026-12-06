@@ -1,5 +1,4 @@
-
-import React from "react";
+import React, { useState } from "react";
 import "./App.css";
 
 const features = [
@@ -9,17 +8,29 @@ const features = [
 ];
 
 function App() {
+  const [isDark, setIsDark] = useState(true);
+
   return (
-    <div className="starter-app">
+    <div className={`starter-app ${isDark ? "dark-theme" : "light-theme"}`}>
       <nav className="navbar">
         <a href="#home" className="brand">
           <span className="brand-icon">R</span>
           ReactStarter
         </a>
+
         <div className="nav-links">
           <a href="#features">Features</a>
           <a href="#getting-started">Get Started</a>
-          <a href="https://react.dev/" target="_blank" rel="noreferrer">React Docs ↗</a>
+          <button
+            className="theme-toggle"
+            onClick={() => setIsDark(!isDark)}
+            aria-label="Toggle color theme"
+          >
+            {isDark ? "☀️ Light Mode" : "🌙 Dark Mode"}
+          </button>
+          <a href="https://react.dev/" target="_blank" rel="noreferrer">
+            React Docs ↗
+          </a>
         </div>
       </nav>
 
@@ -34,6 +45,7 @@ function App() {
               <a href="https://react.dev/learn" target="_blank" rel="noreferrer" className="secondary-button">Explore React</a>
             </div>
           </div>
+
           <div className="code-card">
             <div className="code-header">● ● ● &nbsp; App.jsx</div>
             <pre>{`import React from "react";
@@ -53,6 +65,7 @@ export default App;`}</pre>
             <h2>Everything you need to begin.</h2>
             <p>A simple foundation for your next great idea.</p>
           </div>
+
           <div className="feature-grid">
             {features.map(([number, title, description]) => (
               <article className="feature-card" key={number}>
